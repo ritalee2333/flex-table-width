@@ -1,0 +1,80 @@
+/* Scope layout overrides to tables the user has adjusted. */
+table.ftw-sized {
+  table-layout: fixed !important;
+  width: var(--ftw-width) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  border-spacing: 0 !important;
+  box-sizing: border-box;
+  --table-column-min-width: 0px;
+  --table-column-max-width: none;
+}
+
+table.ftw-sized > :is(thead, tbody) > tr > :is(th, td) {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  overflow-wrap: anywhere;
+}
+
+table.ftw-sized :is(.table-cell-wrapper, .cm-content.cm-lineWrapping, .cm-line) {
+  min-width: 0;
+  overflow-wrap: anywhere !important;
+}
+
+.ftw-guide {
+  position: fixed;
+  z-index: var(--layer-popover, 30);
+  width: 2px;
+  background: var(--interactive-accent);
+  border-radius: 2px;
+  pointer-events: none;
+  transform: translateX(-1px);
+}
+
+.ftw-guide::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -2px;
+  width: 6px;
+  height: 16px;
+  border-radius: 4px;
+  background: inherit;
+}
+
+body.ftw-dragging, body.ftw-dragging *,
+table.ftw-hover, table.ftw-hover * {
+  cursor: col-resize !important;
+}
+
+body.ftw-dragging {
+  user-select: none !important;
+}
+
+/* Independent block cells expose line heights without stretching to the row. */
+table.ftw-probe {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  contain: strict;
+}
+
+table.ftw-probe :is(thead, tbody, tr, th, td) {
+  display: block !important;
+  height: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+
+table.ftw-probe :is(th, td) {
+  width: max-content !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere;
+}

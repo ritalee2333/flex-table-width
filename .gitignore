@@ -1,0 +1,10 @@
+node_modules/
+main.js
+*.js.map
+data.json
+.dev-vault-table/
+.test-profile/
+releases/
+.DS_Store
+
+.codegraph/

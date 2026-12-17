@@ -1,0 +1,10 @@
+{
+  "id": "flex-table-width",
+  "name": "Flex Table Width",
+  "version": "0.1.0",
+  "minAppVersion": "1.13.0",
+  "description": "Drag Markdown table borders or double-click to fit content, keeping the table within the note.",
+  "author": "LDD",
+  "authorUrl": "https://github.com/ritalee2333",
+  "isDesktopOnly": true
+}
