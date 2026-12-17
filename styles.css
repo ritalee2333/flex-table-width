@@ -1,25 +1,25 @@
 /* Scope layout overrides to tables the user has adjusted. */
-table.ftw-sized {
-  table-layout: fixed !important;
-  width: var(--ftw-width) !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  border-spacing: 0 !important;
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-sized:not(.ftw-probe) {
+  table-layout: fixed;
+  width: var(--ftw-width);
+  min-width: 0;
+  max-width: none;
+  border-spacing: 0;
   box-sizing: border-box;
   --table-column-min-width: 0px;
   --table-column-max-width: none;
 }
 
-table.ftw-sized > :is(thead, tbody) > tr > :is(th, td) {
-  width: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-sized:not(.ftw-probe) > :is(thead, tbody) > tr > :is(th, td) {
+  width: auto;
+  min-width: 0;
+  max-width: none;
   overflow-wrap: anywhere;
 }
 
-table.ftw-sized :is(.table-cell-wrapper, .cm-content.cm-lineWrapping, .cm-line) {
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-sized:not(.ftw-probe) :is(.table-cell-wrapper, .cm-content.cm-lineWrapping, .cm-line) {
   min-width: 0;
-  overflow-wrap: anywhere !important;
+  overflow-wrap: anywhere;
 }
 
 .ftw-guide {
@@ -43,38 +43,45 @@ table.ftw-sized :is(.table-cell-wrapper, .cm-content.cm-lineWrapping, .cm-line) 
   background: inherit;
 }
 
-body.ftw-dragging, body.ftw-dragging *,
-table.ftw-hover, table.ftw-hover * {
-  cursor: col-resize !important;
+html body.ftw-dragging,
+html body.ftw-dragging :is(*, .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper, .markdown-source-view.mod-cm6 .cm-table-widget :is(th, td)),
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-hover,
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-hover :is(*, .table-cell-wrapper) {
+  cursor: col-resize;
 }
 
-body.ftw-dragging {
-  user-select: none !important;
+html body.ftw-dragging,
+html body.ftw-dragging .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  user-select: none;
 }
 
 /* Independent block cells expose line heights without stretching to the row. */
-table.ftw-probe {
-  display: block !important;
-  position: absolute !important;
-  inset: 0 auto auto 0 !important;
-  width: 0 !important;
-  min-width: 0 !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-probe {
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  min-width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
   contain: strict;
 }
 
-table.ftw-probe :is(thead, tbody, tr, th, td) {
-  display: block !important;
-  height: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-probe :is(thead, tbody, tr, th, td) {
+  display: block;
+  height: auto;
+  min-width: 0;
+  max-width: none;
 }
 
-table.ftw-probe :is(th, td) {
-  width: max-content !important;
-  box-sizing: border-box !important;
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-probe :is(th, td) {
+  width: max-content;
+  box-sizing: border-box;
   overflow-wrap: anywhere;
+}
+
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-probe .ftw-media {
+  display: inline-block;
 }

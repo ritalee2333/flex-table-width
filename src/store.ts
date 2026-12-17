@@ -4,26 +4,34 @@ import { isLayout, type Layout } from "./layout.ts";
 
 type Files = Record<string, Record<string, Layout>>;
 
+function dict<T>(): Record<string, T> {
+  return Object.create(null) as Record<string, T>;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === "object" && !Array.isArray(value);
+}
+
 export class LayoutStore {
-  private readonly files: Files = Object.create(null);
+  private readonly files: Files = dict();
   private pending: Promise<void> = Promise.resolve();
 
   constructor(private plugin: Plugin) {}
 
   async load() {
-    const data = await this.plugin.loadData();
+    const data: unknown = await this.plugin.loadData();
     if (data == null) return;
-    if (data.version !== 1 || !data.files || typeof data.files !== "object") {
+    if (!isRecord(data) || data.version !== 1 || !isRecord(data.files)) {
       throw new Error("Flex Table Width: unrecognized settings format");
     }
     let invalid = 0;
-    for (const [path, tables] of Object.entries(data.files as Files)) {
-      if (!tables || typeof tables !== "object") {
+    for (const [path, tables] of Object.entries(data.files)) {
+      if (!isRecord(tables)) {
         invalid++;
         continue;
       }
       for (const [key, layout] of Object.entries(tables)) {
-        if (isLayout(layout)) (this.files[path] ??= Object.create(null))[key] = layout;
+        if (isLayout(layout)) (this.files[path] ??= dict())[key] = layout;
         else invalid++;
       }
     }
@@ -36,7 +44,7 @@ export class LayoutStore {
 
   set(path: string, key: string, value: Layout | null) {
     if (value) {
-      (this.files[path] ??= Object.create(null))[key] = value;
+      (this.files[path] ??= dict())[key] = value;
     } else if (this.files[path]) {
       delete this.files[path][key];
       if (!Object.keys(this.files[path]).length) delete this.files[path];

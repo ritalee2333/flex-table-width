@@ -106,10 +106,8 @@ export class TableController {
   private apply(state: Layout) {
     const width = total(state.widths);
     if (!this.group || this.group.parentElement !== this.table) {
-      this.group = this.table.ownerDocument.createElement("colgroup");
-      this.group.className = "ftw-cols";
-      for (let i = 0; i < state.widths.length; i++) this.group.appendChild(this.table.ownerDocument.createElement("col"));
-      this.table.prepend(this.group);
+      this.group = this.table.createEl("colgroup", { cls: "ftw-cols", prepend: true });
+      for (let i = 0; i < state.widths.length; i++) this.group.createEl("col");
     }
     const cols = this.group.children;
     state.widths.forEach((value, i) => {
@@ -142,7 +140,7 @@ export class TableController {
     if (!this.capacity) return -1;
     const target = event.target as Element;
     if (target.closest(".table-col-drag-handle, .table-row-drag-handle, .table-col-btn, .table-row-btn")) return -1;
-    const cell = target.closest("td, th") as HTMLTableCellElement | null;
+    const cell = target.closest("td") ?? target.closest("th");
     if (!cell || cell.closest("table") !== this.table) return -1;
     const box = cell.getBoundingClientRect();
     if (Math.abs(event.clientX - box.right) <= EDGE) return cell.cellIndex;

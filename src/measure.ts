@@ -22,8 +22,9 @@ function createProbe(table: HTMLTableElement): HTMLTableElement {
   const originals = table.querySelectorAll(media);
   copy.querySelectorAll(media).forEach((el, i) => {
     const box = originals[i].getBoundingClientRect();
-    const placeholder = table.ownerDocument.createElement("span");
-    placeholder.style.cssText = `display:inline-block;width:${box.width}px;height:${box.height}px`;
+    const placeholder = copy.createSpan({ cls: "ftw-media" });
+    placeholder.style.width = `${box.width}px`;
+    placeholder.style.height = `${box.height}px`;
     el.replaceWith(placeholder);
   });
   // While editing, the rendered wrapper is hidden next to a Markdown source editor.
@@ -49,7 +50,7 @@ function floors(
     const active = mid.map((w, i) => w > low[i]);
     for (const row of rows) {
       row.forEach((cell, i) => {
-        if (active[i]) cell.style.setProperty("width", mid[i] + "px", "important");
+        if (active[i]) cell.style.width = mid[i] + "px";
       });
     }
     mid.forEach((width, i) => {
@@ -73,7 +74,9 @@ export function measure(table: HTMLTableElement, widths: number[], fitOnly = fal
     if (fitOnly) return limits;
 
     for (const row of rows) {
-      row.forEach((cell, i) => cell.style.setProperty("width", widths[i] + "px", "important"));
+      row.forEach((cell, i) => {
+        cell.style.width = widths[i] + "px";
+      });
     }
     const heights = rows.map(row => row.map(cell => cell.offsetHeight));
     const sameLines = floors(rows, widths, heights);
