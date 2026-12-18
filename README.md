@@ -39,6 +39,10 @@ Open **Settings → Community plugins** in Obsidian, turn off Restricted mode if
 
 Download `main.js`, `manifest.json`, and `styles.css` from the latest GitHub release into `<vault>/.obsidian/plugins/flex-table-width/`. Reload Obsidian and enable **Flex Table Width** under **Settings → Community plugins**.
 
+## Releases for maintainers
+
+Update the version in `manifest.json`, `package.json` and `package-lock.json`. Push a new matching `X.Y.Z` tag without a `v` prefix to run checks, build, attest all three files and publish the release. Branch pushes do not publish.
+
 ## License
 
 [MIT](./LICENSE)

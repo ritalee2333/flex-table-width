@@ -39,6 +39,10 @@ Obsidian 原生表格的列宽完全由浏览器自动分配，经常出现“�
 
 从 GitHub 最新发布版本（Releases）下载 `main.js`、`manifest.json` 和 `styles.css`，放入 `<仓库>/.obsidian/plugins/flex-table-width/`。重新加载 Obsidian，在 **设置 → 第三方插件** 中启用 **Flex Table Width**。
 
+## 维护者发布流程
+
+同步更新 `manifest.json`、`package.json` 和 `package-lock.json` 的版本号。推送同名的 `X.Y.Z` 新标签（不加 `v` 前缀）后，GitHub Actions 会依次执行检查、构建、为三个安装文件生成来源证明并发布。普通分支推送不会发布。
+
 ## 开源许可
 
 [MIT](./LICENSE)
