@@ -20,11 +20,7 @@ export function nativeWidths(table: HTMLTableElement): number[] {
 function createProbe(table: HTMLTableElement, natural = false): HTMLTableElement {
   const copy = table.cloneNode(true) as HTMLTableElement;
   copy.removeClass("ftw-sized");
-  if (natural) {
-    copy.addClass("ftw-natural");
-    copy.style.position = "absolute";
-    copy.style.visibility = "hidden";
-  } else copy.addClass("ftw-probe");
+  copy.addClass(natural ? "ftw-natural" : "ftw-probe");
   copy.setAttribute("aria-hidden", "true");
   copy.inert = true;
   copy.querySelectorAll("colgroup, .table-col-drag-handle, .table-row-drag-handle").forEach(el => el.remove());

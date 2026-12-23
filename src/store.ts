@@ -1,7 +1,7 @@
 import { Notice, type Plugin } from "obsidian";
 import { t } from "./i18n.ts";
 import { isLayout, type Layout } from "./layout.ts";
-import { intersects, validSpan, type SavedSpan } from "./merge.ts";
+import { intersects, validSpan, type SavedSpan, type Span } from "./merge.ts";
 
 export interface TableData {
   layout?: Layout;
@@ -19,8 +19,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function validRanges(list: unknown): list is SavedSpan[] {
-  return Array.isArray(list) && list.every((s, i) => isRecord(s) && typeof s.signature === "string"
-    && validSpan(s) && !list.slice(0, i).some(other => intersects(other, s)));
+  if (!Array.isArray(list)) return false;
+  const checked: Span[] = [];
+  for (const s of list) {
+    if (!isRecord(s) || typeof s.signature !== "string" || !validSpan(s)) return false;
+    if (checked.some(other => intersects(other, s))) return false;
+    checked.push(s);
+  }
+  return true;
 }
 
 export class LayoutStore {

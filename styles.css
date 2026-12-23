@@ -55,16 +55,19 @@ html body.ftw-dragging .markdown-source-view.mod-cm6 .cm-table-widget .table-cel
   user-select: none;
 }
 
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table:is(.ftw-natural, .ftw-probe) {
+  position: absolute;
+  visibility: hidden;
+}
+
 /* Independent block cells expose line heights without stretching to the row. */
 :is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-probe {
   display: block;
-  position: absolute;
   inset: 0 auto auto 0;
   width: 0;
   min-width: 0;
   height: 0;
   overflow: hidden;
-  visibility: hidden;
   pointer-events: none;
   contain: strict;
 }
@@ -87,6 +90,6 @@ html body.ftw-dragging .markdown-source-view.mod-cm6 .cm-table-widget .table-cel
 }
 
 /* Keep logical cell indices intact for the native editor and column tools. */
-table :is(td, th)[data-ftw-covered] {
-  display: none !important;
+:is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table > :is(thead, tbody) > tr > :is(td, th)[data-ftw-covered] {
+  display: none;
 }

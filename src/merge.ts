@@ -1,4 +1,4 @@
-import type { Layout } from "./layout.ts";
+import type { Layout, Mode } from "./layout.ts";
 
 export interface Span {
   row: number;
@@ -57,8 +57,9 @@ export function changeLayout(layout: Layout | undefined, change: ShapeChange) {
   if (!layout || change.axis === "row") return layout;
   const { at, delta } = change;
   const widths = layout.widths.slice(), modes = layout.modes.slice();
-  widths.splice(at, Math.max(0, -delta), ...Array(Math.max(0, delta)).fill(80));
-  modes.splice(at, Math.max(0, -delta), ...Array(Math.max(0, delta)).fill("auto"));
+  const added = Math.max(0, delta), removed = Math.max(0, -delta);
+  widths.splice(at, removed, ...Array<number>(added).fill(80));
+  modes.splice(at, removed, ...Array<Mode>(added).fill("auto"));
   return widths.length ? { ...layout, widths, modes } : undefined;
 }
 

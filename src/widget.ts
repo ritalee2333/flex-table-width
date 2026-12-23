@@ -95,7 +95,7 @@ const bindings = new WeakMap<Widget, () => void>();
 
 export function bindWidget(table: HTMLTableElement, current: () => Span[]) {
   type Tile = { widget?: Widget };
-  const container = table.closest(".cm-table-widget") as (Element & { cmTile?: Tile; cmView?: Tile }) | null;
+  const container = table.closest<Element & { cmTile?: Tile; cmView?: Tile }>(".cm-table-widget");
   const w = container?.cmTile?.widget ?? container?.cmView?.widget;
   if (!w || w.tableEl !== table || !w.editor?.cm || !Array.isArray(w.rows) || !Array.isArray(w.colWidths)
     || typeof w.onContextMenu !== "function" || typeof w.sortByColumn !== "function"
