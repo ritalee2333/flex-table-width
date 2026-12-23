@@ -2,32 +2,71 @@
 
 [简体中文](./README.zh-CN.md)
 
-Freely resize column widths and overall table width for Obsidian’s native Markdown tables.
+**Resize columns and merge cells in Obsidian’s native Markdown tables.** Drag a divider to make room, double-click to fit the text, or group related rows under a single label.
 
-By default, Obsidian leaves Markdown table column sizing entirely to the browser—short columns like dates or status labels often wrap awkwardly while wider columns waste space or get crushed. **Flex Table Width** lets you drag column dividers directly in **Live Preview** and **Reading view** on desktop, while keeping your Markdown source completely untouched.
+On desktop, merge and split cells in **Live Preview**. Your layout carries over to **Reading view**, where you can still adjust widths.
 
-![Drag dividers to resize columns, double-click to fit content, and expand the table width](./assets/demo-en.gif)
+## New in 0.2.0 · Merge and split cells
 
-## Thoughtful layout behavior
+Two plans for Saturday? Type the day once, then merge the two cells in the **Day** column. Each activity keeps its own time and place.
 
-Instead of blindly widening one column at the expense of its immediate neighbor, the plugin manages space across the table to keep layouts clean:
+![Select Saturday and the blank cell below it, right-click to merge them, then split the merged cell](./assets/merge-en.gif)
 
-- **Borrows spare room from columns to the right**: Widening a column scans all columns to its right—taking unused whitespace first (without adding line wraps), then borrowing from columns where wrapping won’t increase the row height, before compressing tighter columns.
-- **Protects columns you’ve already adjusted**: Once you manually drag or auto-fit a column, its width is protected. Subsequent adjustments to other columns or to the overall table width are absorbed by untouched automatic columns first.
-- **Stays within the note & survives narrow panes**: Tables stay bounded within the available note width rather than overflowing horizontally. If you temporarily narrow a split pane or window, the table shrinks to fit and restores your saved widths once room returns.
-- **Zero Markdown pollution, 100% local**: No HTML tags or comments are written into your `.md` files. All layout data is stored locally in the plugin’s `data.json` (with no network requests) and automatically follows notes and folders when renamed or moved inside Obsidian.
+1. **Select** a rectangle of cells in Live Preview by dragging across them.
+2. **Merge** by right-clicking inside the selection and choosing **Merge cells**.
+3. **Split** by right-clicking the merged cell and choosing **Split cells**.
 
-## How to use
+You can merge across columns, down rows, or both. Headers merge horizontally within the header row. To expand a merge, include the entire merged area in your new selection.
 
-- **Resize a column**: Drag a column divider. **Double-click a divider** to fit the column on its left to its contents (it stays fitted as cell text changes).
-- **Resize the whole table**: Drag the rightmost edge of the table. **Double-click the rightmost edge** to expand the table to the full available note width.
-- **Reset or cancel**: **Right-click a divider** to reset that column or the entire table to default widths. Press **Esc** while dragging to cancel.
+### What happens to the text?
 
-## Compatibility & notes
+**Merging edits your note.** Nonempty values move to the top-left cell, left to right and then top to bottom. The plugin separates them with `<br>` and clears the other selected cells.
 
-- **Platform & views**: **Desktop only**. Works in **Live Preview** and **Reading view**, syncing live across split panes showing the same note.
-- **Supported tables**: Standard Markdown tables in notes. Does not apply to Source mode, Bases, or complex HTML tables with merged cells (`colspan` / `rowspan`) or nested tables.
-- **How tables are matched**: Saved widths are keyed by file path and header text. Editing body cells or adding paragraphs above a table preserves its layout; editing header text or adding/removing columns resets the match so the table returns to default sizing until resized again.
+| Action | First cell | Second cell |
+| --- | --- | --- |
+| Before merging | Coffee | Lunch |
+| Merge cells | Coffee<br>Lunch | Part of the merged cell |
+| Split cells | Coffee<br>Lunch | Empty |
+| Undo immediately after merging | Coffee | Lunch |
+
+**Split cells** keeps the combined text together. To put each value back where it was, use **Undo** immediately after merging.
+
+### Working with a merged table
+
+- **Resize** using a visible divider in any row. For example, if a heading spans two columns, drag the divider between them in the table body. Resetting widths keeps your merges.
+- **Insert or delete** rows or columns inside a merge to expand or shrink it. The remaining top-left cell keeps the text. Deleting the entire range deletes its contents.
+- **Sort** after splitting any merged cells in the rows being sorted. A merged header alone doesn’t prevent sorting the body.
+
+## Resize columns and tables
+
+![Double-click to fit the first column, drag a divider, then widen the whole table](./assets/demo-en.gif)
+
+| Gesture | Result |
+| --- | --- |
+| Drag a column divider | Resize the column on its left |
+| Double-click a divider | Fit the column on its left and keep fitting it as the text changes |
+| Drag the right edge | Resize the whole table |
+| Double-click the right edge | Fill the available note width |
+| Right-click a divider | Reset one column or the whole table |
+| Press Esc during a drag | Cancel the change |
+
+When you widen a column, the plugin first uses spare room on the right. It favors columns that can shrink without making rows taller, and adjusts automatic columns before ones you’ve sized or fitted. Narrowing a pane temporarily shrinks the table. Your saved widths return when space allows.
+
+## Compatibility and storage
+
+- **Desktop only.** Works with native Markdown tables in Live Preview and Reading view. Source mode, Bases, nested tables and HTML tables with `colspan` or `rowspan` are outside the supported scope.
+- **Local layout.** Widths and merge ranges are saved in the plugin’s `data.json`. They follow files and folders moved or renamed in Obsidian. With the plugin disabled, the note shows an ordinary Markdown table with the combined text still in the top-left cell.
+- **External edits.** Matching uses the file path, header text and the order of tables with matching headers. Reordering similar tables outside Obsidian can break the match. Check the text before merging again.
+- **Editor compatibility.** The merge menu and sort protection rely on Obsidian’s desktop table editor. Tested on Obsidian 1.15.1. Other plugins or external editors may bypass these controls.
+
+<details>
+<summary>Upgrading from 0.1.x and restoring settings</summary>
+
+Back up your notes first. When upgrading from the original settings format, the plugin saves a copy of your settings as `data-v1-backup.json` in its folder.
+
+To roll back, disable the plugin, save a copy of your current settings, restore the previous plugin files, then copy the backup to `data.json`. This restores layout settings only. Use note history or a note backup to recover earlier cell contents.
+
+</details>
 
 ## Installation
 
@@ -37,7 +76,7 @@ Open **Settings → Community plugins** in Obsidian, turn off Restricted mode if
 
 ### Manual installation
 
-Download `main.js`, `manifest.json`, and `styles.css` from the latest GitHub release into `<vault>/.obsidian/plugins/flex-table-width/`. Reload Obsidian and enable **Flex Table Width** under **Settings → Community plugins**.
+Download `main.js`, `manifest.json`, and `styles.css` from the [latest GitHub release](https://github.com/ritalee2333/flex-table-width/releases/latest) into `<vault>/.obsidian/plugins/flex-table-width/`. Reload Obsidian and enable **Flex Table Width** under **Settings → Community plugins**.
 
 ## Releases for maintainers
 

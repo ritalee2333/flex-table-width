@@ -143,7 +143,7 @@ export class TableController {
     const cell = target.closest("td") ?? target.closest("th");
     if (!cell || cell.closest("table") !== this.table) return -1;
     const box = cell.getBoundingClientRect();
-    if (Math.abs(event.clientX - box.right) <= EDGE) return cell.cellIndex;
+    if (Math.abs(event.clientX - box.right) <= EDGE) return cell.cellIndex + cell.colSpan - 1;
     if (Math.abs(event.clientX - box.left) <= EDGE) return cell.cellIndex - 1;
     return -1;
   }
@@ -159,7 +159,17 @@ export class TableController {
       this.guide = this.table.ownerDocument.body.createDiv("ftw-guide");
       this.table.addClass("ftw-hover");
     }
-    this.guide.style.left = cell.getBoundingClientRect().right + "px";
+    let boundary: Element = this.group?.children[index] ?? cell;
+    if (!this.group && (cell.colSpan > 1 || cell.hasAttribute("data-ftw-covered"))) {
+      for (const row of this.table.rows) {
+        const visible = Array.from(row.cells).find(c => c.cellIndex + c.colSpan - 1 === index && !c.hasAttribute("data-ftw-covered"));
+        if (visible) {
+          boundary = visible;
+          break;
+        }
+      }
+    }
+    this.guide.style.left = boundary.getBoundingClientRect().right + "px";
     this.guide.style.top = top + "px";
     this.guide.style.height = Math.max(0, bottom - top) + "px";
   }

@@ -85,3 +85,8 @@ html body.ftw-dragging .markdown-source-view.mod-cm6 .cm-table-widget .table-cel
 :is(body .app-container, body) :is(.markdown-source-view.mod-cm6 .cm-table-widget, .markdown-rendered, .markdown-preview-view) table.ftw-probe .ftw-media {
   display: inline-block;
 }
+
+/* Keep logical cell indices intact for the native editor and column tools. */
+table :is(td, th)[data-ftw-covered] {
+  display: none !important;
+}

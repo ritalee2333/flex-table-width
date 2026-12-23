@@ -6,13 +6,25 @@ export function availableWidth(container: HTMLElement): number {
 }
 
 export function nativeWidths(table: HTMLTableElement): number[] {
-  return Array.from(table.rows[0].cells, cell => cell.getBoundingClientRect().width);
+  const header = table.rows[0];
+  const spans = Array.from(header.cells).filter(cell => cell.colSpan > 1);
+  if (!spans.length) return Array.from(header.cells, cell => cell.getBoundingClientRect().width);
+  const measured = createProbe(table, true);
+  try {
+    return Array.from(measured.rows[0].cells, cell => cell.getBoundingClientRect().width);
+  } finally {
+    measured.remove();
+  }
 }
 
-function createProbe(table: HTMLTableElement): HTMLTableElement {
+function createProbe(table: HTMLTableElement, natural = false): HTMLTableElement {
   const copy = table.cloneNode(true) as HTMLTableElement;
   copy.removeClass("ftw-sized");
-  copy.addClass("ftw-probe");
+  if (natural) {
+    copy.addClass("ftw-natural");
+    copy.style.position = "absolute";
+    copy.style.visibility = "hidden";
+  } else copy.addClass("ftw-probe");
   copy.setAttribute("aria-hidden", "true");
   copy.inert = true;
   copy.querySelectorAll("colgroup, .table-col-drag-handle, .table-row-drag-handle").forEach(el => el.remove());
@@ -31,6 +43,12 @@ function createProbe(table: HTMLTableElement): HTMLTableElement {
   copy.querySelectorAll<HTMLElement>(".table-cell-wrapper").forEach(wrapper => {
     wrapper.style.removeProperty("display");
     wrapper.parentElement?.querySelector(":scope > .cm-editor")?.remove();
+  });
+  copy.querySelectorAll("[data-ftw-span][colspan]").forEach(cell => cell.replaceChildren());
+  copy.querySelectorAll("[data-ftw-covered]").forEach(cell => cell.removeAttribute("data-ftw-covered"));
+  copy.querySelectorAll("[data-ftw-span]").forEach(cell => {
+    cell.removeAttribute("rowspan");
+    cell.removeAttribute("colspan");
   });
   table.parentElement!.appendChild(copy);
   return copy;
