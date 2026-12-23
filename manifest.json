@@ -1,7 +1,7 @@
 {
   "id": "flex-table-width",
   "name": "Flex Table Width",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minAppVersion": "1.13.0",
   "description": "Resize Markdown tables, fit columns to content, and merge or split cells in Live Preview.",
   "author": "LDD",
